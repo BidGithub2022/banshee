@@ -2,12 +2,12 @@
 
 Each task lists the requirements it covers. Tests ship with the code they cover.
 
-- [ ] 1. Project skeleton
+- [x] 1. Project skeleton
   - Create `src/banshee/` with `scoring/`, `adapters/`, `ui/` packages and a `tests/scoring/` folder.
   - Add `pyproject.toml` (Python 3.9+, `src` layout, pytest and hypothesis as dev dependencies).
   - Confirm `pytest` runs with zero tests collected without error.
 
-- [ ] 2. Data models (`scoring/models.py`)
+- [x] 2. Data models (`scoring/models.py`)
   - Add `Stage`, `Signal`, `ScoreResult` as frozen dataclasses.
   - _Requirements: 1.2_
 
