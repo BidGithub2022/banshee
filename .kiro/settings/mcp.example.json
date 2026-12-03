@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "banshee": {
+      "command": "/ABSOLUTE/PATH/TO/banshee/.venv/bin/python",
+      "args": ["-m", "banshee.adapters.mcp_server"],
+      "env": {
+        "BANSHEE_DB": "/ABSOLUTE/PATH/TO/banshee/data/reputation.db"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

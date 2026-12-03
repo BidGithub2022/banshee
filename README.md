@@ -43,7 +43,7 @@ banshee --sender "+1 202 555 0143" "Grandma, it's me. Please call me back."
 The sender number and the message are checked against `data/reputation.db`. A reported number adds up to 4 points, and a close match with a reported message adds 3. The demo data in `data/demo_seed.json` is invented, and every phone number is from a range reserved for fiction.
 
 ### MCP server
-`.kiro/settings/mcp.json` registers a local MCP server named `banshee`. Kiro starts it over stdio. It offers read-only tools: `lookup_number`, `find_similar_messages` and `check_message`. The paths in that file are for this machine. Change them if you clone the repo elsewhere.
+Copy `.kiro/settings/mcp.example.json` to `.kiro/settings/mcp.json` and replace `/ABSOLUTE/PATH/TO/banshee` with where you cloned the repo. The real file is gitignored because it holds local paths. Kiro then starts a local MCP server named `banshee` over stdio. It offers read-only tools: `lookup_number`, `find_similar_messages` and `check_message`.
 
 ## Roadmap: WhatsApp agent
 Banshee is built to be the trusted scam check behind AI agents. Every point in a score traces to a named rule or a match with reported scams, so an agent can explain its warning instead of just giving a verdict. Agents connect through the MCP server. Today that works in Kiro.

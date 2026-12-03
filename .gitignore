@@ -12,3 +12,6 @@ __pycache__/
 # Local reputation database (built from data/demo_seed.json)
 data/*.db
 data/*.db.tmp
+
+# Local MCP config has machine-specific paths. Copy from mcp.example.json.
+.kiro/settings/mcp.json
