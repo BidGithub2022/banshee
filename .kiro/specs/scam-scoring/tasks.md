@@ -11,12 +11,12 @@ Each task lists the requirements it covers. Tests ship with the code they cover.
   - Add `Stage`, `Signal`, `ScoreResult` as frozen dataclasses.
   - _Requirements: 1.2_
 
-- [ ] 3. Rule table (`scoring/rules.py`)
+- [x] 3. Rule table (`scoring/rules.py`)
   - Add the initial rules from the design with stage, id, compiled pattern, weight.
   - Test: every rule id is unique, weights are non-negative integers, patterns compile.
   - _Requirements: 2.1, 2.2, 2.3_
 
-- [ ] 4. Detection (`scoring/detect.py`)
+- [x] 4. Detection (`scoring/detect.py`)
   - Normalize text (NFKC, casefold, collapse whitespace).
   - Return signals sorted by `(stage, rule_id)`, each rule firing at most once.
   - Tests: one example per rule, mixed case, Unicode look-alikes, empty and whitespace-only input.
