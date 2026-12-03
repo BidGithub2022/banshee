@@ -12,7 +12,14 @@ Scaffold only. Work started after Oct 30, 2026. See `.kiro/specs/` for the plan.
 
 ## Setup
 
-_To be filled in once the stack is chosen._
+Python 3.9+.
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install pytest hypothesis
+pytest
+```
 
 ## License
 
