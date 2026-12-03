@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banshee: does this message look like a scam?</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1><span aria-hidden="true">🦇</span> Banshee</h1>
+    <p class="tagline">The wail before the wire transfer.</p>
+  </header>
+
+  <main>
+    <form id="check-form">
+      <label for="message">Paste the message you received</label>
+      <textarea id="message" name="message" rows="8" maxlength="10000" required></textarea>
+      <button type="submit" id="check-button">Check this message</button>
+    </form>
+
+    <div id="error" role="alert" hidden></div>
+
+    <section id="result" aria-live="polite" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading">Result</h2>
+      <p class="score-line"><span id="score-text"></span> <span id="band" class="band"></span></p>
+      <progress id="score-bar" max="10" value="0" aria-labelledby="score-text"></progress>
+      <h3>Signals found</h3>
+      <ul id="signals"></ul>
+      <h3>Why</h3>
+      <p id="reason"></p>
+    </section>
+
+    <p class="notice">Banshee gives an estimate based on common scam wording. It can be wrong. When in doubt, contact the sender through a number or website you already trust.</p>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
