@@ -99,3 +99,31 @@ def test_security_headers():
 def test_no_docs_endpoints_exposed():
     assert client.get("/docs").status_code == 404
     assert client.get("/openapi.json").status_code == 404
+
+
+def test_sender_from_reported_number(demo_db):
+    body = client.post("/api/score", json={"message": "Call me back", "sender": "+1 202 555 0143"}).json()
+    assert body["score"] == 4
+    assert body["signals"][0]["stage"] == "reputation"
+
+
+def test_sender_null_or_missing_is_fine(demo_db):
+    assert client.post("/api/score", json={"message": "hi", "sender": None}).status_code == 200
+    assert client.post("/api/score", json={"message": "hi"}).status_code == 200
+
+
+def test_sender_wrong_type_is_422():
+    response = client.post("/api/score", json={"message": "hi", "sender": 12025550143})
+    assert response.status_code == 422
+    assert set(response.json()) == {"error"}
+
+
+def test_invalid_sender_is_400():
+    response = client.post("/api/score", json={"message": "hi", "sender": "call me"})
+    assert response.status_code == 400
+    assert "Phone number" in response.json()["error"]
+
+
+def test_page_has_optional_sender_field():
+    html = client.get("/").text
+    assert '<label for="sender">' in html and 'id="sender"' in html and 'type="tel"' in html

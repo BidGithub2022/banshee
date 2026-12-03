@@ -105,8 +105,11 @@ h1::after {
 main { max-width: 42rem; margin: 0 auto; padding: 1rem; }
 
 label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+label[for="sender"] { margin-top: 1rem; }
+.optional { font-weight: 400; color: var(--muted); }
+.hint { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--muted); }
 
-textarea {
+textarea, input[type="tel"] {
   width: 100%;
   padding: 0.75rem;
   font: inherit;
@@ -117,7 +120,7 @@ textarea {
   box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8);
   resize: vertical;
 }
-textarea:focus { border-color: var(--blood); box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8), 0 0 14px var(--blood-dark); }
+textarea:focus, input[type="tel"]:focus { border-color: var(--blood); box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8), 0 0 14px var(--blood-dark); }
 
 button {
   margin-top: 0.75rem;

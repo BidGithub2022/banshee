@@ -8,17 +8,18 @@ Category: _TBD (Frankenstein or Costume Contest)_.
 
 ## Status
 
-Scoring core, command-line tool and web UI work. Work started after Oct 30, 2026. See `.kiro/specs/` for the plan.
+Scoring core, command-line tool, web UI, local scam database and MCP server work. Work started after Oct 30, 2026. See `.kiro/specs/` for the plan.
 
 ## Setup
 
-Python 3.9+.
+Python 3.10+ (developed on 3.12).
 
 ```
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
-pip install -e '.[dev,ui]'
+pip install -e '.[dev,ui,mcp]'
+banshee-seed      # build data/reputation.db from data/demo_seed.json
 pytest
 ```
 
@@ -35,8 +36,17 @@ uvicorn banshee.ui.app:app
 ```
 Open http://127.0.0.1:8000. The page posts to `POST /api/score` with `{"message": "..."}`. Message text is not logged or stored.
 
+### Sender number and reported scams
+```
+banshee --sender "+1 202 555 0143" "Grandma, it's me. Please call me back."
+```
+The sender number and the message are checked against `data/reputation.db`. A reported number adds up to 4 points, and a close match with a reported message adds 3. The demo data in `data/demo_seed.json` is invented, and every phone number is from a range reserved for fiction.
+
+### MCP server
+`.kiro/settings/mcp.json` registers a local MCP server named `banshee`. Kiro starts it over stdio. It offers read-only tools: `lookup_number`, `find_similar_messages` and `check_message`. The paths in that file are for this machine. Change them if you clone the repo elsewhere.
+
 ## Limits
-Banshee matches English phrases against a fixed rule list. It will miss new wording and can flag honest messages. Treat the score as an estimate, not a verdict.
+Banshee matches English phrases against a fixed rule list. It will miss new wording and can flag honest messages. The demo scam database is small and invented. A number not being listed does not mean it is safe. Treat the score as an estimate, not a verdict.
 
 ## License
 

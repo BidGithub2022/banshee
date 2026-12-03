@@ -39,3 +39,14 @@ def test_cli_oversize_stdin_rejected(monkeypatch, capsys):
     monkeypatch.setattr("sys.stdin", io.StringIO("a" * (MAX_MESSAGE_CHARS + 50)))
     assert main([]) == 2
     assert "too long" in capsys.readouterr().err
+
+
+def test_cli_sender_flag(demo_db, capsys):
+    assert main(["--sender", "+1 202 555 0143", "Please call me back"]) == 0
+    out = capsys.readouterr().out
+    assert "Risk score: 4/10" in out and "reputation" in out
+
+
+def test_cli_bad_sender(capsys):
+    assert main(["--sender", "abc", "hello"]) == 2
+    assert "Phone number" in capsys.readouterr().err

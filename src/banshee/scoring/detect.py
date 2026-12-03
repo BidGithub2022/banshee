@@ -10,6 +10,11 @@ _STAGE_ORDER = {stage: index for index, stage in enumerate(Stage)}
 _WHITESPACE = re.compile(r"\s+")
 
 
+def signal_sort_key(signal: Signal) -> Tuple[int, str]:
+    """Stable output order: by stage, then rule id."""
+    return (_STAGE_ORDER[signal.stage], signal.rule_id)
+
+
 def normalize(text: str) -> str:
     """NFKC, casefold, then collapse whitespace runs to one space."""
     folded = unicodedata.normalize("NFKC", text).casefold()
@@ -26,5 +31,5 @@ def detect(text: str) -> Tuple[Signal, ...]:
             signals.append(
                 Signal(rule.stage, rule.rule_id, match.group(0), rule.weight)
             )
-    signals.sort(key=lambda s: (_STAGE_ORDER[s.stage], s.rule_id))
+    signals.sort(key=signal_sort_key)
     return tuple(signals)

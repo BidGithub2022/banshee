@@ -18,6 +18,9 @@
     <form id="check-form">
       <label for="message">Paste the message you received</label>
       <textarea id="message" name="message" rows="8" maxlength="10000" required></textarea>
+      <label for="sender">Sender's phone number <span class="optional">(optional)</span></label>
+      <input id="sender" name="sender" type="tel" maxlength="32" autocomplete="off" aria-describedby="sender-hint">
+      <p id="sender-hint" class="hint">Checked against a local list of reported scam numbers. Include the country code, for example +1 202 555 0143.</p>
       <button type="submit" id="check-button">Check this message</button>
     </form>
 

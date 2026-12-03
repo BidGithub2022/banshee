@@ -9,3 +9,6 @@ __pycache__/
 .pytest_cache/
 .hypothesis/
 .venv-mcp/
+# Local reputation database (built from data/demo_seed.json)
+data/*.db
+data/*.db.tmp

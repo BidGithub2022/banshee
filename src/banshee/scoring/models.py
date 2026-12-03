@@ -8,6 +8,7 @@ class Stage(Enum):
     IMPERSONATION = "impersonation"
     URGENCY = "urgency"
     PAYMENT = "payment"
+    REPUTATION = "reputation"  # matches with reported scams, not text rules
 
 
 @dataclass(frozen=True)

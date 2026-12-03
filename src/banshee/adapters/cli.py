@@ -3,8 +3,9 @@ import argparse
 import sys
 from typing import List, Optional
 
-from banshee.adapters.validate import MAX_MESSAGE_CHARS, InputError, sanitize_message
-from banshee.scoring import ScoreResult, score_message
+from banshee.adapters.check import check_message
+from banshee.adapters.validate import MAX_MESSAGE_CHARS, InputError
+from banshee.scoring import ScoreResult
 
 
 def format_result(result: ScoreResult) -> str:
@@ -28,16 +29,19 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument(
         "message", nargs="?", help="Message text. If omitted, read from stdin."
     )
+    parser.add_argument(
+        "--sender", help="Sender's phone number, checked against reported scams."
+    )
     args = parser.parse_args(argv)
 
     # Read at most one char over the limit so oversize stdin is rejected cheaply.
     raw = args.message if args.message is not None else sys.stdin.read(MAX_MESSAGE_CHARS + 1)
     try:
-        text = sanitize_message(raw)
+        result = check_message(raw, args.sender)
     except InputError as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2
-    print(format_result(score_message(text)))
+    print(format_result(result))
     return 0
 
 

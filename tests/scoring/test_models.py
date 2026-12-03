@@ -15,4 +15,4 @@ def test_models_are_frozen():
 
 
 def test_stage_values():
-    assert [s.value for s in Stage] == ["impersonation", "urgency", "payment"]
+    assert [s.value for s in Stage] == ["impersonation", "urgency", "payment", "reputation"]

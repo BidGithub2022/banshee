@@ -1,0 +1,48 @@
+{
+  "_comment": "Demo data only. All numbers are in ranges reserved for fiction (North American 555-0100 to 555-0199, UK 020 7946 0xxx). All messages are invented.",
+  "source": "demo",
+  "numbers": [
+    {"number": "+1 202 555 0143", "label": "Family emergency extortion", "reported_at": "2026-10-12"},
+    {"number": "+1 312 555 0178", "label": "Fake bank fraud team", "reported_at": "2026-10-15"},
+    {"number": "+1 415 555 0112", "label": "Parcel customs fee", "reported_at": "2026-10-18"},
+    {"number": "+1 646 555 0190", "label": "Tech support scam", "reported_at": "2026-10-21"},
+    {"number": "+44 20 7946 0321", "label": "Fake tax office", "reported_at": "2026-10-24"}
+  ],
+  "messages": [
+    {
+      "text": "We have your son. Send 10000$ soon otherwise your family will be in danger. Do not call the police.",
+      "number": "+1 202 555 0143",
+      "label": "Family emergency extortion",
+      "reported_at": "2026-10-12"
+    },
+    {
+      "text": "Your parcel is held at customs. Pay the release fee of $45 within 24 hours at the link below or it will be returned.",
+      "number": "+1 415 555 0112",
+      "label": "Parcel customs fee",
+      "reported_at": "2026-10-18"
+    },
+    {
+      "text": "This is the fraud team at your bank. Your account will be locked today. Read us the code we just sent to confirm your identity.",
+      "number": "+1 312 555 0178",
+      "label": "Fake bank fraud team",
+      "reported_at": "2026-10-15"
+    },
+    {
+      "text": "Microsoft Support: your computer is infected. Call this number now and buy a gift card to pay for the repair.",
+      "number": "+1 646 555 0190",
+      "label": "Tech support scam",
+      "reported_at": "2026-10-21"
+    },
+    {
+      "text": "Hi mum, I lost my phone, this is my new number. Can you send me money for a new one today? I will pay you back.",
+      "label": "Hi mum impersonation",
+      "reported_at": "2026-10-26"
+    },
+    {
+      "text": "Tax office: you owe unpaid tax. Pay now by bank transfer or a warrant will be issued for your arrest.",
+      "number": "+44 20 7946 0321",
+      "label": "Fake tax office",
+      "reported_at": "2026-10-24"
+    }
+  ]
+}

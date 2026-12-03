@@ -8,15 +8,18 @@ version = "0.1.0"
 description = "Warns when a message looks like a scam and explains why."
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
 banshee = "banshee.adapters.cli:main"
+banshee-seed = "banshee.adapters.seed:main"
+banshee-mcp = "banshee.adapters.mcp_server:main"
 
 [project.optional-dependencies]
 dev = ["pytest", "hypothesis", "httpx"]
 ui = ["fastapi", "uvicorn"]
+mcp = ["mcp==2.3.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

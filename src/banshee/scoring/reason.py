@@ -7,6 +7,7 @@ _STAGE_LABELS = {
     Stage.IMPERSONATION: "pretending to be a trusted organization",
     Stage.URGENCY: "pressure to act quickly",
     Stage.PAYMENT: "a request for money or payment",
+    Stage.REPUTATION: "a match with scams reported in the local database",
 }
 
 DISCLAIMER = "This is an automated estimate and can be wrong."

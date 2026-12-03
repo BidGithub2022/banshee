@@ -9,8 +9,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from banshee.adapters.validate import MAX_MESSAGE_CHARS, InputError, sanitize_message
-from banshee.scoring import ScoreResult, score_message
+from banshee.adapters.check import check_message, result_to_dict
+from banshee.adapters.validate import MAX_MESSAGE_CHARS, InputError
 
 STATIC_DIR = Path(__file__).parent / "static"
 # A JSON-escaped char can take up to 6 bytes (\uXXXX); allow some envelope too.
@@ -22,17 +22,6 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 def _error(status: int, message: str) -> JSONResponse:
     return JSONResponse({"error": message}, status_code=status)
-
-
-def _to_payload(result: ScoreResult) -> dict:
-    return {
-        "score": result.score,
-        "signals": [
-            {"stage": s.stage.value, "matched_text": s.matched_text, "weight": s.weight}
-            for s in result.signals
-        ],
-        "reason": result.reason,
-    }
 
 
 @app.middleware("http")
@@ -70,8 +59,12 @@ async def score(request: Request) -> JSONResponse:
     if not isinstance(data, dict) or not isinstance(data.get("message"), str):
         return _error(422, 'Send JSON like {"message": "text"}.')
 
+    sender = data.get("sender")
+    if sender is not None and not isinstance(sender, str):
+        return _error(422, "Sender must be text or left out.")
+
     try:
-        text = sanitize_message(data["message"])
+        result = check_message(data["message"], sender)
     except InputError as error:
         return _error(400, str(error))
-    return JSONResponse(_to_payload(score_message(text)))
+    return JSONResponse(result_to_dict(result))

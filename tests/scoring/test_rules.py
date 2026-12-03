@@ -17,8 +17,9 @@ def test_weights_are_non_negative_ints():
         assert isinstance(r.weight, int) and r.weight >= 0
 
 
-def test_every_stage_has_a_rule():
-    assert {r.stage for r in RULES} == set(Stage)
+def test_every_text_stage_has_a_rule():
+    # Reputation signals come from database lookups, not text rules.
+    assert {r.stage for r in RULES} == set(Stage) - {Stage.REPUTATION}
 
 
 def test_patterns_have_no_lookaround_negation():

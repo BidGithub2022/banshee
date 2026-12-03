@@ -5,6 +5,7 @@ const STAGE_LABELS = {
   impersonation: "Pretending to be a trusted organization",
   urgency: "Pressure to act quickly",
   payment: "Request for money or payment",
+  reputation: "Matches a reported scam",
 };
 
 function bandFor(score) {
@@ -16,6 +17,7 @@ function bandFor(score) {
 
 const form = document.getElementById("check-form");
 const input = document.getElementById("message");
+const senderInput = document.getElementById("sender");
 const button = document.getElementById("check-button");
 const errorBox = document.getElementById("error");
 const resultBox = document.getElementById("result");
@@ -60,7 +62,7 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/api/score", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: input.value }),
+      body: JSON.stringify({ message: input.value, sender: senderInput.value.trim() || null }),
     });
     const data = await response.json();
     if (response.ok) {

@@ -64,7 +64,7 @@ def test_signals_sorted_by_stage_then_id():
 
 def test_stages_reported():
     stages = {s.stage for s in detect("IRS: pay by gift card immediately")}
-    assert stages == set(Stage)
+    assert stages == set(Stage) - {Stage.REPUTATION}
 
 
 def test_matched_text_recorded():
