@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Tests on finish",
+      "description": "Runs the full test suite when the agent finishes a turn and reports failures.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": ".venv/bin/python .kiro/hooks/scripts/run_tests.py"
+      },
+      "timeout": 180
+    }
+  ]
+}

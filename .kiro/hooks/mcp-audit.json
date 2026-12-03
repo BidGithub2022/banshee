@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "MCP audit log",
+      "description": "Logs which Banshee MCP tool ran and when, to logs/mcp-audit.jsonl. Never logs inputs or results.",
+      "trigger": "PostToolUse",
+      "matcher": "@banshee",
+      "action": {
+        "type": "command",
+        "command": ".venv/bin/python .kiro/hooks/scripts/mcp_audit.py"
+      },
+      "timeout": 10
+    }
+  ]
+}

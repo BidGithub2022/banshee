@@ -45,6 +45,17 @@ The sender number and the message are checked against `data/reputation.db`. A re
 ### MCP server
 Copy `.kiro/settings/mcp.example.json` to `.kiro/settings/mcp.json` and replace `/ABSOLUTE/PATH/TO/banshee` with where you cloned the repo. The real file is gitignored because it holds local paths. Kiro then starts a local MCP server named `banshee` over stdio. It offers read-only tools: `lookup_number`, `find_similar_messages` and `check_message`.
 
+## Agent hooks
+Kiro runs these hooks from `.kiro/hooks/`. Command hooks call small scripts in `.kiro/hooks/scripts/`, which have their own tests in `tests/hooks/`.
+
+| Hook | Trigger | What it does |
+|---|---|---|
+| Commit guard | Before a shell command | Blocks `git commit` or `git push` that would publish secret-like strings, `.env` or database files, home-directory paths, or a machine-local commit identity. |
+| Tests on finish | Agent finishes a turn | Runs the full test suite and reports failures. |
+| MCP audit log | After a `banshee` MCP tool runs | Appends the tool name and time to `logs/mcp-audit.jsonl`. It never logs inputs or results. |
+| Secret check | File saved | Asks the agent to check the file for hard-coded keys, tokens or phone numbers. |
+| Run tests on scoring change | Scoring file saved | Asks the agent to run the relevant tests and update property tests. |
+
 ## Roadmap: WhatsApp agent
 Banshee is built to be the trusted scam check behind AI agents. Every point in a score traces to a named rule or a match with reported scams, so an agent can explain its warning instead of just giving a verdict. Agents connect through the MCP server. Today that works in Kiro.
 

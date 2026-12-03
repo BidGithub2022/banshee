@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests on scoring change",
+      "description": "Asks the agent to test scoring changes. Converted from test-on-scoring-change.kiro.hook.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)scoring/|(^|/)[^/]*score[^/]*$",
+      "action": {
+        "type": "agent",
+        "prompt": "A scoring file changed. Run the relevant tests and report failures. If scoring behavior changed, update the matching property-based tests."
+      }
+    }
+  ]
+}

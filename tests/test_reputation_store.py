@@ -1,12 +1,13 @@
 import json
 import re
 import sqlite3
+from pathlib import Path
 
 import pytest
 
 from banshee.adapters.reputation_store import ReputationStore
 from banshee.adapters.seed import SeedError, build_database, main as seed_main
-from conftest import DEMO_SEED
+DEMO_SEED = Path(__file__).resolve().parents[1] / "data" / "demo_seed.json"
 
 # North American 555-0100..0199 and UK drama range 020 7946 0000..0999.
 FICTIONAL = re.compile(r"\+1\d{3}55501\d{2}|\+442079460\d{3}")
