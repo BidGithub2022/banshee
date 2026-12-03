@@ -1,0 +1,7 @@
+# Secrets and local environments
+.env
+.venv/
+node_modules/
+__pycache__/
+.DS_Store
+# NOTE: never add .kiro/ here. Kiroween requires it in the repo.
