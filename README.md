@@ -1,8 +1,10 @@
 # Banshee
 
-> The wail before the wire transfer.
+> Real ghosts hide behind fake badges.
 
-Banshee warns you when a message looks like a scam. It scores impersonation, urgency and payment pressure, then explains why. Built with Kiro for Kiroween 2026.
+Banshee reads a suspicious message, explains the scam tactics in plain words, and warns you before you send money.
+
+Built with Kiro for Kiroween 2026. The story behind it and how it was built are in [SUBMISSION.md](SUBMISSION.md).
 
 Category: _TBD (Frankenstein or Costume Contest)_.
 
