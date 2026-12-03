@@ -31,6 +31,8 @@ function showResult(data) {
   document.getElementById("score-text").textContent = "Score " + data.score + " of 10.";
   document.getElementById("band").textContent = bandFor(data.score);
   document.getElementById("score-bar").value = data.score;
+  // Styling hook only. The score and band label carry the meaning.
+  resultBox.dataset.level = data.score >= 7 ? "high" : data.score >= 4 ? "mid" : "low";
   document.getElementById("reason").textContent = data.reason;
 
   const list = document.getElementById("signals");

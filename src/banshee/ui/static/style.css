@@ -1,58 +1,139 @@
+/* Halloween styling lives here only. Risk wording is never changed by the UI. */
 :root {
-  --bg: #1b1030;
-  --panel: #2a1a47;
-  --text: #f4eefc;
-  --muted: #cbbde6;
-  --accent: #ff8a1f;
-  --accent-dark: #1b1030;
-  --error: #ffd1d1;
-  --error-bg: #5a1630;
+  --bg: #07040c;
+  --panel: #14091c;
+  --panel-edge: #4a0f1c;
+  --text: #f1e9f5;
+  --muted: #c9b8d4;
+  --blood: #e0182d;
+  --blood-bright: #ff3b4e;
+  --blood-dark: #7a0a16;
+  --error: #ffd9dc;
+  --error-bg: #4d0a16;
 }
 
 * { box-sizing: border-box; }
 
+html { background: var(--bg); }
+
 body {
+  position: relative;
+  min-height: 100vh;
   margin: 0;
-  background: var(--bg);
+  overflow-x: hidden;
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
+  background:
+    radial-gradient(ellipse at 50% 0%, #2a0813 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, #1a0a2b 0%, transparent 55%),
+    var(--bg);
 }
 
-header { text-align: center; padding: 2rem 1rem 1rem; }
-h1 {
-  margin: 0;
-  font-family: "Chiller", "Papyrus", "Luminari", fantasy;
-  font-size: 3rem;
-  letter-spacing: 0.05em;
-  color: var(--accent);
+/* Vignette: darkens the edges of the screen. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.75) 100%);
+  z-index: 3;
 }
-.tagline { margin: 0.25rem 0 0; color: var(--muted); font-style: italic; }
+
+header, main { position: relative; z-index: 2; }
+
+/* Drifting fog */
+.fog {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 45vh;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 40% 60% at 20% 100%, rgba(170, 150, 190, 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 70% at 70% 100%, rgba(150, 130, 180, 0.16), transparent 70%),
+    radial-gradient(ellipse 35% 50% at 95% 100%, rgba(190, 160, 200, 0.14), transparent 70%);
+  animation: drift 24s ease-in-out infinite alternate;
+}
+
+/* Bats crossing the sky */
+.bats { position: fixed; inset: 0 0 auto 0; height: 40vh; pointer-events: none; z-index: 1; overflow: hidden; }
+.bat {
+  position: absolute;
+  left: -10%;
+  font-size: 1.6rem;
+  opacity: 0.8;
+  animation: fly 16s linear infinite;
+}
+.bat:nth-child(1) { top: 10%; animation-duration: 18s; }
+.bat:nth-child(2) { top: 28%; font-size: 1.1rem; animation-duration: 13s; animation-delay: -6s; }
+.bat:nth-child(3) { top: 18%; font-size: 2rem; animation-duration: 22s; animation-delay: -12s; }
+
+header { text-align: center; padding: 2.5rem 1rem 1rem; }
+
+h1 {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 1.2rem;
+  font-family: "Chiller", "Creepster", "Papyrus", "Luminari", fantasy;
+  font-size: 4rem;
+  letter-spacing: 0.06em;
+  color: var(--blood-bright);
+  text-shadow: 0 0 8px var(--blood), 0 0 24px var(--blood-dark);
+  animation: flicker 5s infinite;
+}
+/* Blood drips under the title */
+h1::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 1.1rem;
+  background:
+    radial-gradient(circle at 6% 0, var(--blood) 0 0.2rem, transparent 0.21rem) 0 0 / 18% 100% no-repeat,
+    radial-gradient(circle at 50% 0, var(--blood) 0 0.15rem, transparent 0.16rem) 0 0 / 100% 100% no-repeat,
+    linear-gradient(to right, transparent 10%, var(--blood-dark) 10% 12%, transparent 12% 40%, var(--blood) 40% 42%, transparent 42% 71%, var(--blood-dark) 71% 73%, transparent 73%) 0 0 / 100% 100% no-repeat;
+  opacity: 0.85;
+  animation: drip 6s ease-in infinite;
+  transform-origin: top;
+}
+
+.tagline { margin: 0.5rem 0 0; color: var(--muted); font-style: italic; letter-spacing: 0.04em; }
 
 main { max-width: 42rem; margin: 0 auto; padding: 1rem; }
 
 label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+
 textarea {
   width: 100%;
   padding: 0.75rem;
   font: inherit;
   color: var(--text);
   background: var(--panel);
-  border: 2px solid var(--muted);
-  border-radius: 8px;
+  border: 2px solid var(--panel-edge);
+  border-radius: 6px;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8);
   resize: vertical;
 }
+textarea:focus { border-color: var(--blood); box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8), 0 0 14px var(--blood-dark); }
+
 button {
   margin-top: 0.75rem;
-  padding: 0.7rem 1.4rem;
+  padding: 0.75rem 1.5rem;
   font: inherit;
   font-weight: 700;
-  color: var(--accent-dark);
-  background: var(--accent);
-  border: 2px solid var(--accent);
-  border-radius: 8px;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(#c1121f, var(--blood-dark));
+  border: 2px solid var(--blood-bright);
+  border-radius: 6px;
   cursor: pointer;
+  box-shadow: 0 0 12px var(--blood-dark);
+  transition: box-shadow 0.2s, transform 0.2s;
 }
+button:hover:not(:disabled) { box-shadow: 0 0 22px var(--blood); transform: translateY(-1px); }
 button:disabled { opacity: 0.6; cursor: progress; }
 
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
@@ -62,22 +143,76 @@ button:disabled { opacity: 0.6; cursor: progress; }
   padding: 0.75rem 1rem;
   color: var(--error);
   background: var(--error-bg);
-  border-left: 6px solid var(--error);
-  border-radius: 6px;
+  border-left: 6px solid var(--blood-bright);
+  border-radius: 4px;
 }
 
 #result {
   margin-top: 1.5rem;
   padding: 1rem 1.25rem;
-  background: var(--panel);
-  border-radius: 10px;
+  background: linear-gradient(180deg, #1c0a22, var(--panel));
+  border: 2px solid var(--panel-edge);
+  border-radius: 8px;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.9);
+  animation: rise 0.5s ease-out;
 }
-#result h2, #result h3 { margin: 0.75rem 0 0.25rem; }
+/* Higher scores glow and pulse. The score and band text carry the meaning. */
+#result[data-level="mid"] { border-color: var(--blood-dark); box-shadow: 0 0 22px var(--blood-dark); }
+#result[data-level="high"] { border-color: var(--blood-bright); animation: rise 0.5s ease-out, pulse 1.8s ease-in-out 0.5s infinite; }
+#result h2, #result h3 { margin: 0.75rem 0 0.25rem; color: var(--blood-bright); }
 #result h2 { margin-top: 0; }
-.score-line { font-size: 1.4rem; font-weight: 700; margin: 0.25rem 0; }
-.band { margin-left: 0.5rem; padding: 0.1rem 0.6rem; border: 2px solid var(--accent); border-radius: 999px; font-size: 1rem; }
 
-progress { width: 100%; height: 1.1rem; accent-color: var(--accent); }
+.score-line { font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0 0.5rem; }
+.band {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.7rem;
+  font-size: 1rem;
+  border: 2px solid var(--blood-bright);
+  border-radius: 999px;
+}
+
+progress { width: 100%; height: 1.2rem; accent-color: var(--blood); }
+progress::-webkit-progress-bar { background: #2a1030; border-radius: 999px; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, var(--blood-dark), var(--blood-bright)); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--blood); border-radius: 999px; }
 
 #signals { margin: 0; padding-left: 1.25rem; }
+#signals li::marker { color: var(--blood-bright); }
+
 .notice { margin-top: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+
+@keyframes flicker {
+  0%, 18%, 22%, 62%, 66%, 100% { opacity: 1; }
+  20% { opacity: 0.55; }
+  64% { opacity: 0.7; }
+}
+@keyframes drip {
+  0%, 60% { transform: scaleY(0.6); }
+  85%, 100% { transform: scaleY(1.25); opacity: 0.5; }
+}
+@keyframes fly {
+  from { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(30vw) translateY(2vh); }
+  50% { transform: translateX(65vw) translateY(-2vh); }
+  to { transform: translateX(120vw) translateY(1vh); }
+}
+@keyframes drift {
+  from { transform: translateX(-4%); }
+  to { transform: translateX(4%); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 14px var(--blood-dark); }
+  50% { box-shadow: 0 0 34px var(--blood); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 30rem) {
+  h1 { font-size: 3rem; }
+}

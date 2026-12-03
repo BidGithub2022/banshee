@@ -58,6 +58,13 @@ RULES: Tuple[Rule, ...] = (
         3,
     ),
     _rule(
+        Stage.URGENCY,
+        "urgency.threat_to_person",
+        r"\bin danger\b|\bwill be (?:hurt|harmed|killed)\b"
+        r"|\bkidnap(?:ped|ping)?\b|\b(?:hurt|harm|kill) you\b",
+        3,
+    ),
+    _rule(
         Stage.PAYMENT,
         "payment.gift_card",
         r"\bgift ?cards?\b|\bitunes cards?\b",
@@ -73,6 +80,14 @@ RULES: Tuple[Rule, ...] = (
         Stage.PAYMENT,
         "payment.wire",
         r"\bwire transfer\b|\bwestern union\b|\bmoneygram\b",
+        3,
+    ),
+    _rule(
+        Stage.PAYMENT,
+        "payment.money_demand",
+        # A pay/send/wire verb close to an amount of 3+ digits, e.g. "wire 10000$".
+        r"\b(?:wire|send|pay|transfer|deposit)\b[^.!?\n]{0,15}"
+        r"(?:\$ ?\d[\d,]{2,}|\d[\d,]{2,}(?:\.\d+)? ?(?:\$|(?:dollars|usd)\b))",
         3,
     ),
 )
