@@ -8,7 +8,7 @@ Category: _TBD (Frankenstein or Costume Contest)_.
 
 ## Status
 
-Scaffold only. Work started after Oct 30, 2026. See `.kiro/specs/` for the plan.
+Scoring core and command-line tool work. No UI yet. Work started after Oct 30, 2026. See `.kiro/specs/` for the plan.
 
 ## Setup
 
@@ -17,9 +17,20 @@ Python 3.9+.
 ```
 python3 -m venv .venv
 source .venv/bin/activate
-pip install pytest hypothesis
+pip install --upgrade pip
+pip install -e '.[dev]'
 pytest
 ```
+
+## Usage
+```
+banshee "Your account will be suspended. Pay with a gift card within 24 hours."
+echo "Hello, lunch tomorrow?" | banshee
+```
+Output shows a score from 0 to 10, the signals that raised it, and a plain-language reason. Messages over 10,000 characters are rejected.
+
+## Limits
+Banshee matches English phrases against a fixed rule list. It will miss new wording and can flag honest messages. Treat the score as an estimate, not a verdict.
 
 ## License
 

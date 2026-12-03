@@ -40,11 +40,11 @@ Each task lists the requirements it covers. Tests ship with the code they cover.
   - Test: end-to-end examples for an empty message, a one-stage message and an all-stages message.
   - _Requirements: 1.1, 1.2, 1.3_
 
-- [ ] 8. Input adapter (`adapters/`)
+- [x] 8. Input adapter (`adapters/`)
   - Validate type, length (10,000 chars), and strip control characters other than newline and tab.
   - Add a small CLI that reads a message from an argument or stdin and prints the result.
   - Tests: non-string rejected, oversize rejected, control characters stripped.
 
-- [ ] 9. Docs and wrap-up
+- [x] 9. Docs and wrap-up
   - Update the README with usage and the heuristic-limits note.
   - Run the full suite and confirm the hooks' expectations (tests pass, no secrets).
