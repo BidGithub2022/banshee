@@ -18,3 +18,6 @@ data/*.db.tmp
 
 # Hook logs (MCP audit)
 logs/
+
+# Reports written by the scam-analyst agent
+reports/

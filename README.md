@@ -45,6 +45,15 @@ The sender number and the message are checked against `data/reputation.db`. A re
 ### MCP server
 Copy `.kiro/settings/mcp.example.json` to `.kiro/settings/mcp.json` and replace `/ABSOLUTE/PATH/TO/banshee` with where you cloned the repo. The real file is gitignored because it holds local paths. Kiro then starts a local MCP server named `banshee` over stdio. It offers read-only tools: `lookup_number`, `find_similar_messages` and `check_message`.
 
+## Scam-analyst agent
+`.kiro/agents/scam-analyst.md` is a Kiro custom agent that checks a batch of messages with the Banshee MCP tools and writes a ranked report. It can read files and call the three Banshee tools. It can write only to `reports/`, which is gitignored. It has no shell or web access. Every score comes from the tools, and the agent treats message text as data, so instructions hidden in a message are reported, not followed.
+
+To try it, set up the MCP server first (see above). Then pick `scam-analyst` in the agent picker at the top of the Kiro chat pane and ask:
+```
+Check the messages in examples/demo-batch.json.
+```
+The demo batch has a family threat, a parcel scam, a "Hi mum" message, a fake tax office, two honest messages, a message that tells the checker to call it safe, and one invalid sender number.
+
 ## Agent hooks
 Kiro runs these hooks from `.kiro/hooks/`. Command hooks call small scripts in `.kiro/hooks/scripts/`, which have their own tests in `tests/hooks/`.
 
