@@ -22,7 +22,7 @@ Each task lists the requirements it covers. Tests ship with the code they cover.
   - Tests: one example per rule, mixed case, Unicode look-alikes, empty and whitespace-only input.
   - _Requirements: 2.1, 2.2, 2.3, 3.1_
 
-- [ ] 5. Scoring (`scoring/score.py`)
+- [x] 5. Scoring (`scoring/score.py`)
   - Implement the capped per-stage sum and the clamp to 10.
   - Property tests (Hypothesis):
     - score is an `int` in 0..10 for any text
@@ -30,12 +30,12 @@ Each task lists the requirements it covers. Tests ship with the code they cover.
     - identical input gives identical output
   - _Requirements: 1.1, 3.1, 3.2, 3.3_
 
-- [ ] 6. Reason text (`scoring/reason.py`)
+- [x] 6. Reason text (`scoring/reason.py`)
   - Implement the four score bands and the closing uncertainty sentence.
   - Tests: each band, stage names listed in order, uncertainty wording always present, no Halloween terms.
   - _Requirements: 1.3_
 
-- [ ] 7. Public entry point
+- [x] 7. Public entry point
   - Add `score_message(text) -> ScoreResult` in `scoring/__init__.py` that combines detect, score, reason.
   - Test: end-to-end examples for an empty message, a one-stage message and an all-stages message.
   - _Requirements: 1.1, 1.2, 1.3_
