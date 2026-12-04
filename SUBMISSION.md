@@ -36,17 +36,13 @@ Everything runs on your own machine. The messages you check are never stored or 
 ## How we built it
 We built Banshee in Kiro with Python 3.12, FastAPI, SQLite and the official MCP Python SDK.
 
-**The scoring.** Each rule $r$ that matches adds its weight $w_r$ to its stage $s$. Each stage is capped at 4, and the total is capped at 10:
+**The scoring.** Every rule that matches adds its weight to its stage. Each stage's total is capped at 4, and the four stages are added up and capped at 10:
 
-$$
-\text{score} = \min\!\left(10,\; \sum_{s \in \text{stages}} \min\!\left(4,\; \sum_{r \in s} w_r\right)\right)
-$$
+$$\text{score} = \min\left(10,\ \text{impersonation} + \text{urgency} + \text{payment} + \text{reputation}\right)$$
 
-The cap means a message has to show several *kinds* of warning signs to score high. One stage alone can never go above 4. All weights are non-negative, so adding a warning sign can never lower the score. For the family-threat message from a reported number:
+The cap means a message has to show several *kinds* of warning signs to score high. One stage alone can never go above 4. All weights are positive, so adding a warning sign can never lower the score. For the family-threat message from a reported number, urgency gives 3, payment gives 3 and the reported number gives 4:
 
-$$
-\underbrace{\min(4, 3)}_{\text{urgency}} + \underbrace{\min(4, 3)}_{\text{payment}} + \underbrace{\min(4, 4)}_{\text{reputation}} = 10
-$$
+$$3 + 3 + 4 = 10$$
 
 **Spec-driven development.** We wrote four specs in `.kiro/specs/`: scam scoring, the web UI, the reputation database, and a future WhatsApp agent. Each has requirements in WHEN/SHALL form, a design, and tasks that list the requirements they cover. Settling the design first answered the hard questions, like the scoring formula above, before any code existed.
 
@@ -57,13 +53,11 @@ $$
 - adding a warning sign never lowers the score
 - the same input always gives the same result
 
-When we added matching against reported messages, the second property ruled out the usual text-similarity measure, because adding words to a message could make a match disappear. Instead, Banshee splits text into overlapping three-word phrases $S(\cdot)$ and measures how much of a reported message $R$ appears in the new message $M$:
+When we added matching against reported messages, the second property ruled out the usual text-similarity measure, because adding words to a message could make a match disappear. Instead, Banshee splits text into overlapping three-word phrases and measures how much of a reported message appears in the new one:
 
-$$
-C(R, M) = \frac{|S(R) \cap S(M)|}{|S(R)|}
-$$
+$$C = \frac{\text{phrases shared with the reported message}}{\text{phrases in the reported message}}$$
 
-A message matches when $C(R, M) \ge 0.5$ and at least 4 phrases are shared. Adding words to $M$ can only grow $S(M)$, so a match never disappears. The property test checks this.
+A message matches when $C \ge 0.5$ and at least 4 phrases are shared. Adding words to the new message can only add phrases, so a match never disappears. The property test checks this.
 
 **MCP.** We first looked at a third-party threat-intelligence MCP server. We audited its code, decided not to run something we hadn't fully reviewed, and deleted it. Instead we built Banshee's own MCP server with three read-only tools: `lookup_number`, `find_similar_messages` and `check_message`. It runs locally and opens no network port. Every result reminds the assistant that a match is not proof and no match does not mean safe.
 
