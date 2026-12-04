@@ -99,5 +99,6 @@ These scams follow a pattern: become someone you trust, make you afraid, then ma
 - **More of the language from my own scam.** Today Banshee doesn't flag "red corner notice", "transfer your savings to a secure account" or "don't tell anyone". All three are classic signs of law-enforcement scams, and they're the next rules to add.
 - **Whole conversations, not single messages.** My scam built pressure over two months. Scoring a conversation as a whole would catch a pattern that no single message shows.
 - **Phone and video calls**, where many of these scams happen. Banshee checks text today.
+- **Fake official documents.** My scammers also sent documents with government logos, seals and signatures that looked real. Next, Banshee could read shared images and PDFs and flag the warning signs: an arrest warrant or court notice arriving through a chat app, a demand for payment or secrecy inside an "official" letter, and details that don't match how real agencies work. Logos and signatures are easy to copy, so a real-looking document is not proof that it's genuine.
 - **A WhatsApp or Telegram agent** that people can forward suspicious messages to, using Banshee's MCP tools for the verdict. The plan is in `.kiro/specs/whatsapp-agent/`.
 - **A shared database of reported scams**, and support for other languages.
