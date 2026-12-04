@@ -6,7 +6,7 @@ Banshee reads a suspicious message, explains the scam tactics in plain words, an
 
 Built with Kiro for Kiroween 2026. The story behind it and how it was built are in [SUBMISSION.md](SUBMISSION.md).
 
-Category: _TBD (Frankenstein or Costume Contest)_.
+Category: **Frankenstein**. Banshee stitches together text rules, a SQLite scam-report database, a web UI, an MCP server, agent hooks and an AI agent into one app.
 
 ## Status
 
