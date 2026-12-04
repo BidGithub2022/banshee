@@ -22,7 +22,7 @@ It looks for the stages these scams follow:
 - **Payment pivot:** gift cards, crypto, wire transfers, demands for a sum of money
 - **Reputation:** whether the sender's number or the message matches scams already reported, using a local database
 
-A message modelled on the scam I lived through scores **8 out of 10**. It claims to be from the police cyber crime unit, says a warrant has been issued for your arrest, and tells you to move your savings to a "secure government account" immediately. Banshee flags the police and bank impersonation, the arrest threat and the deadline.
+My scam wasn't a single message. It went on for two months, in a long conversation of messages. A typical one read: "Wire transfer 10000$ immediately to avoid a red corner notice." Banshee scores that message **6 out of 10**, "signs often seen in scams". It flags the demand for a $10,000 wire transfer and the "immediately" deadline. It doesn't yet recognize "red corner notice", the threat of an Interpol alert, which is one of the next rules to add.
 
 Banshee never says a message is definitely a scam or definitely safe. Every reason ends with "This is an automated estimate and can be wrong", because false certainty is exactly what scammers exploit.
 
@@ -96,7 +96,8 @@ The commit guard came from a real mistake during this build: personal details en
 These scams follow a pattern: become someone you trust, make you afraid, then make you pay before you can think. Naming each step out loud breaks the spell. We also learned how much faster we could build safely with specs, steering rules and tests guiding the AI, rather than prompting and hoping.
 
 ## What's next for Banshee
-- **More of the language from my own scam.** Today Banshee doesn't flag "transfer your savings to a secure account" or "don't tell anyone". Both are classic signs of law-enforcement scams, and they're the next rules to add.
+- **More of the language from my own scam.** Today Banshee doesn't flag "red corner notice", "transfer your savings to a secure account" or "don't tell anyone". All three are classic signs of law-enforcement scams, and they're the next rules to add.
+- **Whole conversations, not single messages.** My scam built pressure over two months. Scoring a conversation as a whole would catch a pattern that no single message shows.
 - **Phone and video calls**, where many of these scams happen. Banshee checks text today.
 - **A WhatsApp or Telegram agent** that people can forward suspicious messages to, using Banshee's MCP tools for the verdict. The plan is in `.kiro/specs/whatsapp-agent/`.
 - **A shared database of reported scams**, and support for other languages.
