@@ -4,7 +4,7 @@
 > Banshee reads a suspicious message, explains the scam tactics in plain words, and warns you before you send money.
 
 ## Inspiration
-In September 2025 I lost my life savings, about $600,000, to an impersonation scam. The scammers said they were law enforcement officers. They kept me under constant pressure and fear, and under that coercion I transferred everything I had saved.
+In September 2025 I lost my life savings, about USD 600,000, to an impersonation scam. The scammers said they were law enforcement officers. They kept me under constant pressure and fear, and under that coercion I transferred everything I had saved.
 
 In folklore, a banshee wails to warn that something terrible is about to happen. I wish someone had warned me. This Halloween, the real ghosts are the people who steal the hard-earned money of innocent people. They hide behind fake badges and fake urgency, and they count on their victims being too frightened to stop and think.
 
@@ -22,7 +22,7 @@ It looks for the stages these scams follow:
 - **Payment pivot:** gift cards, crypto, wire transfers, demands for a sum of money
 - **Reputation:** whether the sender's number or the message matches scams already reported, using a local database
 
-My scam wasn't a single message. It went on for two months, in a long conversation of messages. A typical one read: "Wire transfer 10000$ immediately to avoid a red corner notice." Banshee scores that message **6 out of 10**, "signs often seen in scams". It flags the demand for a $10,000 wire transfer and the "immediately" deadline. It doesn't yet recognize "red corner notice", the threat of an Interpol alert, which is one of the next rules to add.
+My scam wasn't a single message. It went on for two months, in a long conversation of messages. A typical one read: `Wire transfer 10000$ immediately to avoid a red corner notice.` Banshee scores that message **6 out of 10**, "signs often seen in scams". It flags the demand for a USD 10,000 wire transfer and the "immediately" deadline. It doesn't yet recognize "red corner notice", the threat of an Interpol alert, which is one of the next rules to add.
 
 Banshee never says a message is definitely a scam or definitely safe. Every reason ends with "This is an automated estimate and can be wrong", because false certainty is exactly what scammers exploit.
 
@@ -57,7 +57,7 @@ When we added matching against reported messages, the second property ruled out 
 
 $$C = \frac{\text{phrases shared with the reported message}}{\text{phrases in the reported message}}$$
 
-A message matches when $C \ge 0.5$ and at least 4 phrases are shared. Adding words to the new message can only add phrases, so a match never disappears. The property test checks this.
+A message matches when C is at least 0.5 and at least 4 phrases are shared. Adding words to the new message can only add phrases, so a match never disappears. The property test checks this.
 
 **MCP.** We first looked at a third-party threat-intelligence MCP server. We audited its code, decided not to run something we hadn't fully reviewed, and deleted it. Instead we built Banshee's own MCP server with three read-only tools: `lookup_number`, `find_similar_messages` and `check_message`. It runs locally and opens no network port. Every result reminds the assistant that a match is not proof and no match does not mean safe.
 
@@ -71,7 +71,7 @@ A message matches when $C \ge 0.5$ and at least 4 phrases are shared. Adding wor
 
 The commit guard came from a real mistake during this build: personal details ended up in published commits, and we had to rewrite the history to remove them. The hook now stops that from happening again.
 
-**Testing with real phrasing.** We tested Banshee with wording like the threats I heard myself. "Wire 10000$ immediately otherwise your family will be in danger" scored only 2 at first. We added rules for threats against people and for demands for money, plus regression tests. That message now scores 6, and 10 when it comes from a reported number.
+**Testing with real phrasing.** We tested Banshee with wording like the threats I heard myself. `Wire 10000$ immediately otherwise your family will be in danger` scored only 2 at first. We added rules for threats against people and for demands for money, plus regression tests. That message now scores 6, and 10 when it comes from a reported number.
 
 ## Challenges we ran into
 - **Rules miss new wording.** Scammers change their scripts constantly. Each gap we found became a new rule and a regression test.
