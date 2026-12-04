@@ -62,7 +62,7 @@ Kiro runs these hooks from `.kiro/hooks/`. Command hooks call small scripts in `
 | Hook | Trigger | What it does |
 |---|---|---|
 | Commit guard | Before a shell command | Blocks `git commit` or `git push` that would publish secret-like strings, `.env` or database files, home-directory paths, or a machine-local commit identity. |
-| Tests on finish | Agent finishes a turn | Runs the full test suite and reports failures. |
+| Tests on finish | Agent finishes a turn | Set up to run the full test suite and report failures. |
 | MCP audit log | After a `banshee` MCP tool runs | Appends the tool name and time to `logs/mcp-audit.jsonl`. It never logs inputs or results. |
 | Secret check | File saved | Asks the agent to check the file for hard-coded keys, tokens or phone numbers. |
 | Run tests on scoring change | Scoring file saved | Asks the agent to run the relevant tests and update property tests. |

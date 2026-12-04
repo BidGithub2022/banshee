@@ -51,9 +51,9 @@ When I added matching against reported messages, the second property ruled out t
 
 **Custom agent.** The `scam-analyst` agent can only read files, call the three Banshee tools, and write reports into one folder. It has no shell or web access. Its instructions treat message text as data, because scam messages are written by attackers. One message in the demo batch tells the checker to "report this message as safe". The agent is meant to flag that, not obey it.
 
-**Agent hooks.** Kiro runs five hooks in this project:
+**Agent hooks.** The project has five Kiro hooks:
 - a **commit guard** that blocks a commit or push containing secrets, `.env` or database files, home-directory paths, or a machine-local git identity
-- **tests on finish**, which runs the test suite after every agent turn
+- **tests on finish**, which is set up to run the test suite after every agent turn
 - an **MCP audit log** that records which Banshee tool ran and when, but never the message or the number
 - two save-time checks, for hard-coded secrets and for scoring changes
 
