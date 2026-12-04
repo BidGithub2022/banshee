@@ -5,7 +5,7 @@
       "name": "Commit guard",
       "description": "Blocks git commit or push when it would publish secrets, sensitive files, home-directory paths, or a machine-local commit identity.",
       "trigger": "PreToolUse",
-      "matcher": "shell",
+      "matcher": "execute_bash",
       "action": {
         "type": "command",
         "command": ".venv/bin/python .kiro/hooks/scripts/commit_guard.py"
