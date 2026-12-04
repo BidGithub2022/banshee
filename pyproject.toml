@@ -7,7 +7,7 @@ name = "banshee"
 version = "0.1.0"
 description = "Warns when a message looks like a scam and explains why."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "AGPL-3.0-only" }
 requires-python = ">=3.10"
 dependencies = []
 

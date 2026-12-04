@@ -87,4 +87,8 @@ Banshee matches English phrases against a fixed rule list. It will miss new word
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Copyright (C) 2026 BidGithub2022.
+
+Banshee is licensed under the GNU Affero General Public License v3.0 only (AGPL-3.0-only). See [LICENSE](LICENSE). If you change Banshee and distribute it, or offer it as an online service, you must publish your version's source code under the same license.
+
+Versions up to and including commit `3d261fc` were released under the MIT License, and those copies remain under MIT.
